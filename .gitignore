@@ -1,0 +1,49 @@
+# ============================================================
+#  SummAI .gitignore
+# ============================================================
+
+# 依赖
+node_modules/
+
+# 环境密钥（禁止提交！）
+.env
+.env.local
+.env.*.local
+
+# 构建产物 — 根 public/ 目录由 Vite 自动生成，全部忽略
+# 源素材位于 client/public/，不受影响
+public/
+
+# 日志
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 编辑器 & IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# 操作系统
+Desktop.ini
+
+# 缓存
+.cache/
+.eslintcache
+*.tsbuildinfo
+
+# PM2
+.pm2/
+
+# 测试覆盖率
+coverage/
+
+# 临时文件
+*.tmp
+temp/

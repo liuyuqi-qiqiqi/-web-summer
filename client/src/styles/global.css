@@ -1,0 +1,720 @@
+/* ============================================================
+   SummAI 全局样式 · 苹果极简设计风格
+   浅色 / 深色双模 · 统一圆角阴影 · 响应式适配
+   ============================================================ */
+
+/* ---------- CSS 变量（浅色默认） ---------- */
+:root {
+  --apple-bg: #f5f5f7;
+  --apple-text: #1d1d1f;
+  --apple-text-muted: #6e6e73;
+  --apple-text-tertiary: #86868b;
+  --apple-accent: #0071e3;
+  --apple-accent-hover: #0077ed;
+  --apple-card: #ffffff;
+  --apple-card-hover: #fafafa;
+  --apple-border: rgba(0, 0, 0, 0.06);
+  --apple-border-strong: rgba(0, 0, 0, 0.10);
+  --apple-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+  --apple-shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --apple-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.03);
+  --apple-radius: 18px;
+  --apple-radius-sm: 14px;
+  --apple-radius-xs: 10px;
+  --header-blur: saturate(180%) blur(20px);
+  --font-display: clamp(32px, 4vw, 40px);
+  --font-title: clamp(22px, 3vw, 28px);
+  --font-body: 15px;
+  --font-caption: 13px;
+  --font-small: 12px;
+  --transition-fast: 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+  --transition-base: 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+  --transition-slow: 0.45s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* ---------- 深色模式变量 ---------- */
+[data-theme='dark'] {
+  --apple-bg: #000000;
+  --apple-text: #f5f5f7;
+  --apple-text-muted: #a1a1a6;
+  --apple-text-tertiary: #86868b;
+  --apple-card: #1d1d1f;
+  --apple-card-hover: #252528;
+  --apple-border: rgba(255, 255, 255, 0.08);
+  --apple-border-strong: rgba(255, 255, 255, 0.12);
+  --apple-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --apple-shadow-hover: 0 8px 36px rgba(0, 0, 0, 0.45);
+  --apple-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.20);
+}
+
+/* ---------- 全局重置 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  font-size: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--apple-bg);
+  color: var(--apple-text);
+  transition: background var(--transition-base), color var(--transition-base);
+}
+
+/* ---------- 排版工具类 ---------- */
+.text-h4 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.text-body {
+  font-size: var(--font-body);
+  line-height: 1.7;
+}
+
+.label-sm {
+  font-size: var(--font-caption);
+  color: var(--apple-text-muted);
+  font-weight: 500;
+}
+
+.footer-section-title {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--apple-text-muted);
+}
+
+/* ---------- App Shell ---------- */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 全局微渐变背景 */
+.app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    165deg,
+    rgba(0, 113, 227, 0.04) 0%,
+    transparent 40%,
+    rgba(29, 29, 31, 0.02) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme='dark'] .app-shell::before {
+  background: linear-gradient(
+    165deg,
+    rgba(0, 113, 227, 0.08) 0%,
+    transparent 45%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+}
+
+/* 背景纹理装饰 */
+.app-bg-texture {
+  position: fixed;
+  top: -20%;
+  right: -10%;
+  width: min(60vw, 600px);
+  height: auto;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity var(--transition-base);
+}
+
+[data-theme='dark'] .app-bg-texture {
+  opacity: 0.25;
+}
+
+.app-content {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: var(--header-blur);
+  -webkit-backdrop-filter: var(--header-blur);
+  border-bottom: 1px solid var(--apple-border);
+  padding: 0 24px !important;
+  height: 56px !important;
+  line-height: 56px !important;
+  display: flex;
+  align-items: center;
+  transition: background var(--transition-base), border-color var(--transition-base);
+}
+
+.site-header-inner {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.brand:hover {
+  opacity: 0.85;
+}
+
+.brand-logo {
+  width: 32px;
+  height: 32px;
+}
+
+.brand-name {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--apple-text);
+  transition: color var(--transition-base);
+}
+
+.nav-menu {
+  flex: 1;
+  justify-content: center;
+  border-bottom: none !important;
+  background: transparent !important;
+  min-width: 0;
+}
+
+.nav-menu .ant-menu-item {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: color var(--transition-base) !important;
+}
+
+/* ---------- 页面布局 ---------- */
+.page-container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+  width: 100%;
+}
+
+.page-container-wide {
+  max-width: 1120px;
+}
+
+.section-title {
+  font-size: var(--font-title);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+.section-subtitle {
+  font-size: 17px;
+  color: var(--apple-text-muted);
+  margin: 0 0 32px;
+  line-height: 1.5;
+}
+
+/* ---------- 卡片（Apple 风格 — 统一圆角/阴影/过渡） ---------- */
+.apple-card {
+  border-radius: var(--apple-radius) !important;
+  border: 1px solid var(--apple-border) !important;
+  box-shadow: var(--apple-shadow-card) !important;
+  transition: box-shadow var(--transition-base), transform var(--transition-base),
+    border-color var(--transition-base), background var(--transition-base) !important;
+  background: var(--apple-card) !important;
+}
+
+.apple-card:hover {
+  box-shadow: var(--apple-shadow-hover) !important;
+  border-color: var(--apple-border-strong) !important;
+}
+
+/* 卡片入场动画 */
+.animate-in {
+  animation: fadeUp 0.45s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+.animate-in:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.animate-in:nth-child(3) {
+  animation-delay: 0.14s;
+}
+
+.animate-in:nth-child(4) {
+  animation-delay: 0.20s;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 工具页网格 ---------- */
+.tool-grid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 20px;
+  align-items: start;
+}
+
+.tool-sidebar {
+  position: sticky;
+  top: 72px;
+}
+
+/* ---------- 首页 Hero ---------- */
+.hero-section {
+  text-align: center;
+  padding: 80px 24px 64px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  margin: 0 0 16px;
+  color: var(--apple-text);
+  transition: color var(--transition-base);
+}
+
+.hero-desc {
+  font-size: clamp(17px, 2.5vw, 21px);
+  color: var(--apple-text-muted);
+  line-height: 1.5;
+  margin: 0 0 36px;
+}
+
+/* ---------- 对话区 ---------- */
+.chat-messages {
+  max-height: 420px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 0;
+  scroll-behavior: smooth;
+}
+
+.chat-messages::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: var(--apple-border);
+  border-radius: 3px;
+}
+
+.message-item {
+  display: flex;
+  flex-direction: column;
+  max-width: 88%;
+  animation: fadeUp 0.25s ease;
+}
+
+.message-item.user {
+  align-self: flex-end;
+}
+
+.message-item.assistant {
+  align-self: flex-start;
+}
+
+.message-header {
+  margin-bottom: 2px;
+}
+
+.message-label {
+  font-size: var(--font-small);
+  color: var(--apple-text-muted);
+  padding: 0 4px;
+}
+
+.msg-delete-btn {
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  color: var(--apple-text-muted) !important;
+}
+
+.message-item:hover .msg-delete-btn {
+  opacity: 1;
+}
+
+.message-bubble {
+  padding: 12px 16px;
+  border-radius: 16px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: var(--font-body);
+  line-height: 1.6;
+  transition: background var(--transition-base), border-color var(--transition-base);
+}
+
+.message-item.user .message-bubble {
+  background: var(--apple-accent);
+  color: #fff;
+  border-bottom-right-radius: 6px;
+}
+
+.message-item.assistant .message-bubble {
+  background: var(--apple-card);
+  border: 1px solid var(--apple-border);
+  border-bottom-left-radius: 6px;
+}
+
+.message-item.summary .message-label {
+  color: var(--apple-accent);
+  font-weight: 500;
+}
+
+.message-item.loading .message-bubble {
+  color: var(--apple-text-muted);
+  font-style: italic;
+}
+
+.empty-chat {
+  text-align: center;
+  color: var(--apple-text-muted);
+  padding: 40px 16px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.chat-input-area {
+  margin-top: 20px;
+  border-top: 1px solid var(--apple-border);
+  padding-top: 16px;
+}
+
+.summary-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* ---------- 关于页 ---------- */
+.about-block {
+  margin-bottom: 28px;
+}
+
+.about-block h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+}
+
+.about-block p {
+  color: var(--apple-text-muted);
+  line-height: 1.7;
+  margin: 0;
+  font-size: var(--font-body);
+}
+
+.tech-tag {
+  padding: 4px 12px !important;
+  border-radius: 20px !important;
+  font-size: var(--font-small) !important;
+  border: 1px solid var(--apple-border) !important;
+  background: transparent !important;
+  color: var(--apple-text-muted) !important;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.tech-tag:hover {
+  border-color: var(--apple-accent) !important;
+  color: var(--apple-accent) !important;
+}
+
+/* ---------- Footer（全新设计） ---------- */
+.site-footer {
+  border-top: 1px solid var(--apple-border);
+  padding: 48px 24px 24px !important;
+  margin-top: auto;
+  background: var(--apple-card) !important;
+  transition: background var(--transition-base), border-color var(--transition-base);
+}
+
+.footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 40px;
+}
+
+/* 品牌 & 版权 */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-logo-text {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--apple-text);
+  transition: color var(--transition-base);
+}
+
+.footer-tagline {
+  margin: 0 !important;
+  font-size: var(--font-caption);
+  color: var(--apple-text-muted);
+  line-height: 1.5;
+}
+
+.footer-copyright-text {
+  margin: 0 !important;
+  font-size: var(--font-small);
+  color: var(--apple-text-tertiary);
+}
+
+/* 产品推荐 */
+.footer-product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-product-item {
+  padding: 8px 0;
+}
+
+.footer-product-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: opacity var(--transition-fast);
+}
+
+.footer-product-link:hover {
+  opacity: 0.75;
+}
+
+.footer-product-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--apple-text);
+  margin-bottom: 2px;
+  transition: color var(--transition-base);
+}
+
+.footer-product-desc {
+  margin: 0 !important;
+  font-size: var(--font-small);
+  color: var(--apple-text-muted);
+  line-height: 1.4;
+}
+
+/* 联系方式 */
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-contact-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-caption);
+  color: var(--apple-text-muted);
+  text-decoration: none;
+  padding: 4px 0;
+  transition: color var(--transition-fast);
+  cursor: pointer;
+}
+
+.footer-contact-link:hover {
+  color: var(--apple-accent);
+}
+
+.footer-contact-icon {
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.footer-email-copy {
+  user-select: none;
+}
+
+.footer-copy-icon {
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  margin-left: auto;
+  color: var(--apple-text-tertiary);
+}
+
+.footer-email-copy:hover .footer-copy-icon {
+  opacity: 1;
+}
+
+.footer-external-icon {
+  font-size: 10px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  margin-left: auto;
+}
+
+.footer-contact-link:hover .footer-external-icon {
+  opacity: 0.6;
+}
+
+/* 底部分隔线 */
+.footer-divider {
+  margin: 28px 0 16px !important;
+  border-color: var(--apple-border) !important;
+}
+
+.footer-bottom-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-bottom-text {
+  font-size: var(--font-small);
+  color: var(--apple-text-tertiary);
+}
+
+.footer-bottom-powered {
+  text-align: right;
+}
+
+/* ---------- Spin 容器覆盖 ---------- */
+.ant-spin-nested-loading > div > .ant-spin {
+  max-height: none;
+}
+
+/* ============================================================
+   响应式适配
+   ============================================================ */
+
+/* 平板及以下 — 工具页变单列 */
+@media (max-width: 960px) {
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tool-sidebar {
+    position: static;
+    order: -1;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* 手机端 */
+@media (max-width: 768px) {
+  .site-header {
+    padding: 0 16px !important;
+  }
+
+  .nav-menu-desktop {
+    display: none !important;
+  }
+
+  .page-container {
+    padding: 32px 16px 48px;
+  }
+
+  .hero-section {
+    padding: 48px 16px 40px;
+  }
+
+  .chat-messages {
+    max-height: 300px;
+  }
+
+  .msg-delete-btn {
+    opacity: 1;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .footer-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-bottom-powered {
+    text-align: left;
+  }
+
+  .summary-meta-row {
+    font-size: var(--font-small);
+  }
+}
+
+@media (min-width: 769px) {
+  .nav-menu-mobile-btn {
+    display: none !important;
+  }
+}
